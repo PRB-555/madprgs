@@ -1,0 +1,124 @@
+### 1. Display Text and Change Background Color
+
+**`activity_main.xml`**
+
+<LinearLayout android:gravity="center" android:id="@+id/mainLayout" android:layout_height="match_parent" android:layout_width="match_parent" android:orientation="vertical" xmlns:android="[http://schemas.android.com/apk/res/android](http://schemas.android.com/apk/res/android)">
+
+    <TextView android:layout_height="wrap_content" android:layout_width="wrap_content" android:text="Hello Android!" android:textSize="24sp"/>
+
+    <Button android:id="@+id/btnColor" android:layout_height="wrap_content" android:layout_width="wrap_content" android:text="Change Color"/>
+</LinearLayout>
+
+
+**`MainActivity.java`**
+
+package com.example.app;
+
+import android.graphics.Color;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        LinearLayout layout = findViewById(R.id.mainLayout);
+        Button btnColor = findViewById(R.id.btnColor);
+
+        btnColor.setOnClickListener(v -> layout.setBackgroundColor(Color.CYAN));
+    }
+}
+
+
+---
+
+### 2. Activity Life Cycle
+
+*(Uses default `activity_main.xml`)*
+
+**`MainActivity.java`**
+
+package com.example.app;
+
+import android.os.Bundle;
+import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    private void show(String state) {
+        Toast.makeText(this, state, Toast.LENGTH_SHORT).show();
+    }
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        show("onCreate");
+    }
+
+    @Override protected void onStart()   { super.onStart();   show("onStart"); }
+    @Override protected void onResume()  { super.onResume();  show("onResume"); }
+    @Override protected void onPause()   { super.onPause();   show("onPause"); }
+    @Override protected void onStop()    { super.onStop();    show("onStop"); }
+    @Override protected void onRestart() { super.onRestart(); show("onRestart"); }
+    @Override protected void onDestroy() { super.onDestroy(); show("onDestroy"); }
+}
+
+
+---
+
+### 3. Display Message in Alert Box
+
+*(Uses default `activity_main.xml`)*
+
+**`MainActivity.java`**
+
+package com.example.app;
+
+import android.os.Bundle;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        new AlertDialog.Builder(this)
+                .setTitle("Alert")
+                .setMessage("This is an alert message!")
+                .setPositiveButton("OK", null)
+                .show();
+    }
+}
+
+
+---
+
+### 4. Display "Hello World" Using Toast
+
+*(Uses default `activity_main.xml`)*
+
+**`MainActivity.java`**
+
+package com.example.app;
+
+import android.os.Bundle;
+import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        Toast.makeText(this, "Hello World", Toast.LENGTH_LONG).show();
+    }
+}

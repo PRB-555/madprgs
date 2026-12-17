@@ -1,0 +1,31 @@
+### 1. Display Text and Change Background Color
+
+1. Start the Android application and create an XML layout with a `TextView`, a `Button`, and a root `LinearLayout`.
+2. Link the `activity_main.xml` layout to `MainActivity` using `setContentView()`.
+3. Bind the root layout and button in Java using `findViewById()`.
+4. Attach an `OnClickListener` to the button to detect user clicks.
+5. Call `setBackgroundColor(Color.CYAN)` inside the listener to change the background color.
+
+### 2. Activity Life Cycle
+
+1. Start the application and extend `AppCompatActivity` in `MainActivity`.
+2. Load the default layout inside `onCreate()` using `setContentView()`.
+3. Create a helper method using `Toast.makeText()` to display lifecycle state names.
+4. Override `onCreate()`, `onStart()`, `onResume()`, `onPause()`, `onStop()`, `onRestart()`, and `onDestroy()`.
+5. Call the helper method in each callback to display the exact lifecycle sequence as the user interacts with the app.
+
+### 3. Display Message in Alert Box
+
+1. Start the application and link `activity_main.xml` in `onCreate()`.
+2. Instantiate an `AlertDialog.Builder` passing the current activity context (`this`).
+3. Set the dialog title and body message using `setTitle()` and `setMessage()`.
+4. Add a confirmation button using `setPositiveButton("OK", null)`.
+5. Call `show()` to render the alert box on screen.
+
+### 4. Display "Hello World" Using Toast
+
+1. Start the application and create `MainActivity` extending `AppCompatActivity`.
+2. Load the default `activity_main.xml` layout inside `onCreate()`.
+3. Call `Toast.makeText()` with context `this`, text `"Hello World"`, and duration `Toast.LENGTH_LONG`.
+4. Invoke `.show()` on the Toast object to display the popup message.
+5. Run the application to observe the message appear briefly and disappear automatically.
